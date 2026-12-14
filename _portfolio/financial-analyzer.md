@@ -1,12 +1,12 @@
 ---
 title: "Financial Analyzer"
-excerpt: "Full-stack financial analysis platform leveraging Claude AI for data-driven insights<br/>"
+excerpt: "Full-stack platform that turns financial data into LLM-generated insights, with Postgres and auth on Supabase. Containerized with Docker.<br/>"
 collection: portfolio
 slug: "finance"
 stat: "full-stack"
-tech: ["next.js", "claude"]
+tech: ["next.js", "typescript", "claude", "supabase"]
 github: "https://github.com/sairambokka/financial-analyzer"
-order: 9
+order: 2
 ---
 
 ## Overview

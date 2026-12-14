@@ -6,7 +6,7 @@ slug: "prdash"
 stat: "full-stack"
 tech: ["typescript", "github-api", "cloudflare-workers"]
 github: "https://github.com/sairambokka/pr-dashboard"
-order: 2
+order: 5
 ---
 
 ## Overview

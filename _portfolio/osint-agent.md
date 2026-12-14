@@ -1,10 +1,10 @@
 ---
 title: "OSINT Agent Orchestration"
-excerpt: "Multi-agent system for comprehensive open-source intelligence gathering and analysis<br/>"
+excerpt: "Multi-agent system where a planner agent delegates open-source intelligence gathering to specialist agents and merges their findings into one report.<br/>"
 collection: portfolio
 slug: "osint"
 stat: "multi-agent"
-tech: ["langchain", "crewai"]
+tech: ["python", "langchain", "crewai"]
 github: "https://github.com/sairambokka/OSINT-Agent-Orchestration"
 order: 3
 ---

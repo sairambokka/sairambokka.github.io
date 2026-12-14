@@ -1,12 +1,12 @@
 ---
-title: "Real-Time Scalable Chat Application"
-excerpt: "High-concurrency messaging platform with WebSocket communication and <100ms latency<br/>"
+title: "Real-Time Chat Application"
+excerpt: "sub-100 ms message delivery over WebSockets, with JWT and Google OAuth2 auth.<br/>"
 collection: portfolio
 slug: "chat"
 stat: "<100ms"
-tech: ["node", "socket.io", "react"]
+tech: ["react", "node", "socket.io"]
 github: "https://github.com/sairambokka/Real-Time-Chat-App"
-order: 8
+order: 1
 ---
 
 ## Overview

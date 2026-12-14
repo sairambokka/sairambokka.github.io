@@ -406,6 +406,8 @@
       if (em) lines.push('  email    <a href="mailto:' + esc(em) + '">' + esc(em) + '</a>');
       if (li) lines.push('  linkedin <a href="' + esc(li) + '" target="_blank" rel="noopener">' + esc(li) + '</a>');
       if (gh) lines.push('  github   <a href="' + esc(gh) + '" target="_blank" rel="noopener">' + esc(gh) + '</a>');
+      if (PROFILE.work_auth) lines.push('  ' + esc(PROFILE.work_auth));
+      if (PROFILE.location) lines.push('  ' + esc(PROFILE.location));
       return lines.join('\n');
     },
 
@@ -428,7 +430,9 @@
     },
 
     resume: function () {
-      return 'Opening resume...  <span class="t-muted">(no resume URL in DATA; add profile.resume to site data)</span>';
+      var url = PROFILE.resume || '/files/SairamBokka_Resume.pdf';
+      window.open(url, '_blank', 'noopener');
+      return 'Opening resume...';
     },
 
     echo: function (arg) {
@@ -454,7 +458,8 @@
       var ghText = gh ? '/sairambokka' : '';
       var status = esc(PROFILE.status || 'open to SWE roles');
       var loc    = esc(PROFILE.location || '');
-      return [
+      var auth   = esc(PROFILE.work_auth || '');
+      var lines = [
         '<span class="t-green">        ___        </span>  <span class="t-cyan t-b">' + name + '</span>',
         '<span class="t-green">       /   \\       </span>  ----------------------',
         '<span class="t-green">      | <span class="t-yellow">o</span> <span class="t-yellow">o</span> |      </span>  <span class="t-yellow">Role</span>    ' + title,
@@ -462,7 +467,9 @@
         '<span class="t-green">      |  <span class="t-cyan">\\_/</span> |      </span>  <span class="t-yellow">Email</span>   ' + (em ? '<a href="mailto:' + em + '">' + em + '</a>' : ''),
         '<span class="t-green">       \\___/       </span>  <span class="t-yellow">GitHub</span>  ' + (gh ? '<a href="' + ghesc + '" target="_blank" rel="noopener">' + ghText + '</a>' : ''),
         '<span class="t-green">                   </span>  <span class="t-yellow">Status</span>  <span class="t-green">● ' + status + '</span>'
-      ].join('\n');
+      ];
+      if (auth) lines.push('<span class="t-yellow">Auth</span>    ' + auth);
+      return lines.join('\n');
     },
 
     vi:    function () { return "woah, you still use 'vi'? just try 'vim'."; },
@@ -494,7 +501,7 @@
 
     banner: function () {
       appendAscii(ASCII);
-      return '<span class="t-muted">            Fullstack Software Engineer · AI + Security</span>';
+      return '<span class="t-muted">            Full-stack software engineer · product UI · AI tooling</span>';
     },
 
     clear: function () {
@@ -696,7 +703,7 @@
     var bootLines = [
       ['<pre class="line ascii">' + esc(ASCII) + '</pre>', 120, true],
       ['', 60, false],
-      ['<span class="t-muted">            Fullstack Software Engineer · AI + Security</span>', 180, false],
+      ['<span class="t-muted">            Full-stack software engineer · product UI · AI tooling</span>', 180, false],
       ['', 80, false],
       ['* Hi! Welcome to my portfolio. I am a <span class="t-green t-b">' + esc(PROFILE.name || 'Sairam Bokka') + '</span>.', 120, false],
       ['* ' + esc(PROFILE.title || 'Fullstack Software Engineer'), 100, false],

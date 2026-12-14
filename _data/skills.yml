@@ -1,12 +1,16 @@
+- group: "frontend & ui"
+  items: ["React", "TypeScript", "Next.js", "Figma-to-component", "Tailwind CSS", "HTML5", "CSS", "WebAssembly"]
 - group: "languages"
-  items: ["TypeScript", "JavaScript", "Python", "Java", "Bash", "HTML5", "CSS"]
-- group: "frontend"
-  items: ["React", "Next.js", "Tailwind", "WebAssembly", "React Hooks"]
+  items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"]
 - group: "backend"
-  items: ["Node.js", "Express", "Spring Boot", "FastAPI", "REST", "WebSocket"]
-- group: "infra & tools"
-  items: ["Docker", "Compose", "Jenkins", "Git", "CI/CD", "Linux", "Playwright"]
-- group: "ai & agents"
-  items: ["LangChain", "CrewAI", "PyTorch", "MCP", "Multi-Agent"]
+  items: ["Node.js", "Express.js", "Ruby on Rails", "Java Spring Boot", "FastAPI", "REST", "WebSocket", "Microservices"]
+- group: "databases"
+  items: ["PostgreSQL", "MySQL", "Oracle SQL", "Supabase"]
+- group: "cloud & devops"
+  items: ["AWS", "Docker", "Docker Compose", "GitHub Actions", "Jenkins", "CI/CD", "Git", "Linux"]
+- group: "testing & tooling"
+  items: ["Jest", "Storybook", "Playwright", "PostHog", "Claude Code", "Cursor", "Greptile", "Linear", "Jira"]
+- group: "ai & llm"
+  items: ["Claude API", "LangChain", "CrewAI", "MCP", "PyTorch", "LLM integration"]
 - group: "security"
-  items: ["OSINT", "Pentesting", "SIEM / SOAR", "Vuln Assessment", "Splunk", "Nmap"]
+  items: ["CompTIA Security+"]

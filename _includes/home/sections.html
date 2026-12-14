@@ -3,29 +3,63 @@
 <main class="max-w-[1040px] mx-auto px-[26px]">
 
 <!-- ABOUT -->
-<section id="about" class="py-[9vh] border-t border-line">
+<section id="about" class="scroll-mt-[68px] py-[9vh] border-t border-line">
   <div class="reveal font-mono text-sm text-dim mb-[30px]"><span class="text-term">sairam@dev</span> <span class="text-fg">~ $ cat about.md</span></div>
   <div class="grid md:grid-cols-[1.4fr_0.8fr] gap-10 items-start">
     <div class="reveal">
-      <h2 class="font-disp font-semibold text-[clamp(26px,4vw,40px)] tracking-[-0.02em] mb-[10px]">Engineer first, security mind always.</h2>
+      <h2 class="font-disp font-semibold text-[clamp(26px,4vw,40px)] tracking-[-0.02em] mb-[10px]">Product UI, end to end.</h2>
       {% for para in p.about %}
       <p class="text-fg text-[17px] mb-4">{{ para }}</p>
       {% endfor %}
     </div>
     <div class="reveal bg-panel border border-line border-l-[3px] border-l-term rounded-xl p-5 font-mono text-[13.5px]">
       <div class="text-term text-[13px] tracking-[0.12em] uppercase mb-[10px]">// current.status</div>
-      <div class="my-[7px]"><span class="text-fg font-bold">role</span> &nbsp;<span class="text-dim">Fullstack SWE @ Corca</span></div>
-      <div class="my-[7px]"><span class="text-fg font-bold">stack</span> <span class="text-dim">Node · Next.js · WASM · TS</span></div>
-      <div class="my-[7px]"><span class="text-fg font-bold">study</span> <span class="text-dim">MS Cybersecurity, UMBC</span></div>
+      <div class="my-[7px]"><span class="text-fg font-bold">role</span> &nbsp;<span class="text-dim">Full Stack Software Developer @ Corca</span></div>
+      <div class="my-[7px]"><span class="text-fg font-bold">stack</span> <span class="text-dim">React · TypeScript · Figma-to-component</span></div>
+      <div class="my-[7px]"><span class="text-fg font-bold">degree</span> <span class="text-dim">M.S. Cybersecurity, UMBC · May 2025 · 4.0</span></div>
+      <div class="my-[7px]"><span class="text-fg font-bold">auth</span> &nbsp;<span class="text-dim">{{ p.work_auth }}</span></div>
       <div class="my-[7px]"><span class="text-fg font-bold">loc</span> &nbsp;&nbsp;<span class="text-dim">{{ p.location }}</span></div>
       <div class="my-[7px]"><span class="text-fg font-bold">open</span> &nbsp;<span class="text-term">to SWE roles ✓</span></div>
     </div>
   </div>
 </section>
 
+<!-- CORCA -->
+<section id="corca" class="scroll-mt-[68px] py-[9vh] border-t border-line">
+  {% assign corca = site.data.corca %}
+  <div class="reveal font-mono text-sm text-dim mb-[30px]"><span class="text-term">sairam@dev</span> <span class="text-fg">~/corca $ ls case-studies</span></div>
+  <h2 class="reveal font-disp font-semibold text-[clamp(26px,4vw,40px)] tracking-[-0.02em] mb-[8px]">Corca</h2>
+  <p class="reveal font-mono text-[13.5px] text-link mb-[22px]">{{ corca.role }} · {{ corca.org }} · {{ corca.where }} · {{ corca.when }}</p>
+  <p class="reveal text-dim text-[15px] mb-[22px] max-w-[720px]">{{ corca.product }}</p>
+  <div class="grid [grid-template-columns:repeat(auto-fill,minmax(290px,1fr))] gap-[18px]">
+    {% for card in corca.featured %}
+    <article class="reveal bg-panel border border-line rounded-[14px] p-[22px]">
+      <div class="flex justify-between items-center mb-3">
+        <span class="font-mono text-[13px] text-dim">{{ card.slug }}</span>
+        <span class="font-mono text-[13px] text-term border border-term/30 rounded-[5px] px-[7px] py-[2px]">{{ card.kicker }}</span>
+      </div>
+      <h3 class="font-disp font-semibold text-[19px] mb-2 tracking-[-0.01em] text-fg">{{ card.title }}</h3>
+      <p class="text-dim text-sm">{{ card.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="grid [grid-template-columns:repeat(auto-fill,minmax(290px,1fr))] gap-[18px] mt-[18px]">
+    {% for card in corca.also %}
+    <article class="reveal bg-panel border border-line rounded-[14px] p-[22px]">
+      <div class="flex justify-between items-center mb-3">
+        <span class="font-mono text-[13px] text-dim">{{ card.slug }}</span>
+        <span class="font-mono text-[13px] text-dim border border-line rounded-[5px] px-[7px] py-[2px]">{{ card.kicker }}</span>
+      </div>
+      <h3 class="font-disp font-semibold text-[19px] mb-2 tracking-[-0.01em] text-fg">{{ card.title }}</h3>
+      <p class="text-dim text-sm">{{ card.body }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
 <!-- PROJECTS -->
-<section id="projects" class="py-[9vh] border-t border-line">
-  <div class="reveal font-mono text-sm text-dim mb-[30px]"><span class="text-term">sairam@dev</span> <span class="text-fg">~/projects $ ls -la</span> <span class="text-dimmer text-[13.5px]"># builds: agents, security, full-stack</span></div>
+<section id="projects" class="scroll-mt-[68px] py-[9vh] border-t border-line">
+  <div class="reveal font-mono text-sm text-dim mb-[30px]"><span class="text-term">sairam@dev</span> <span class="text-fg">~/projects $ ls -la</span> <span class="text-dimmer text-[13.5px]"># product UI, full-stack, AI tooling</span></div>
   <div class="grid [grid-template-columns:repeat(auto-fill,minmax(290px,1fr))] gap-[18px]">
     {% assign sorted = site.portfolio | sort: "order" %}
     {% for proj in sorted %}
@@ -46,7 +80,7 @@
 </section>
 
 <!-- EXPERIENCE -->
-<section id="work" class="py-[9vh] border-t border-line">
+<section id="work" class="scroll-mt-[68px] py-[9vh] border-t border-line">
   <div class="reveal font-mono text-sm text-dim mb-[30px]"><span class="text-term">sairam@dev</span> <span class="text-fg">~ $ tail -f experience.log</span></div>
   <div class="flex flex-col">
     {% for j in site.data.experience %}
@@ -67,7 +101,7 @@
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="py-[9vh] border-t border-line">
+<section id="skills" class="scroll-mt-[68px] py-[9vh] border-t border-line">
   <div class="reveal font-mono text-sm text-dim mb-[30px]"><span class="text-term">sairam@dev</span> <span class="text-fg">~ $ cat skills.json</span></div>
   <div class="grid [grid-template-columns:repeat(auto-fit,minmax(230px,1fr))] gap-4">
     {% for s in site.data.skills %}
@@ -110,10 +144,11 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="py-[14vh] border-t border-line text-center">
+<section id="contact" class="scroll-mt-[68px] py-[14vh] border-t border-line text-center">
   <div class="reveal font-mono text-sm text-dim mb-[30px] flex justify-center gap-2"><span class="text-term">sairam@dev</span> <span class="text-fg">~ $ ./connect.sh</span></div>
   <h2 class="reveal font-disp font-semibold text-[clamp(30px,6vw,56px)] tracking-[-0.02em] mb-[10px]">Let's build something.</h2>
-  <p class="reveal text-dim text-[16.5px] max-w-[640px] mx-auto mb-7">Open to software engineering roles and collaborations in AI agents and security. The fastest way to reach me is email.</p>
+  <p class="reveal text-dim text-[16.5px] max-w-[720px] mx-auto mb-3">Open to software engineering roles. {{ p.work_auth }}</p>
+  <p class="reveal text-dim text-[16.5px] max-w-[720px] mx-auto mb-7">{{ p.location }}. The fastest way to reach me is email.</p>
   <div class="reveal flex gap-4 justify-center flex-wrap font-mono text-sm">
     <a href="mailto:{{ p.email }}" class="border border-line px-5 py-[11px] rounded-[9px] transition hover:border-term hover:-translate-y-[3px] no-underline">→ email</a>
     <a href="{{ p.github }}" target="_blank" rel="noopener" class="border border-line px-5 py-[11px] rounded-[9px] transition hover:border-term hover:-translate-y-[3px] no-underline">→ github</a>
